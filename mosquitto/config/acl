@@ -1,0 +1,8 @@
+user sensor
+topic write sensor/#
+
+user nodered
+topic read sensor/#
+
+user admin
+topic readwrite #
