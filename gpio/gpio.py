@@ -14,7 +14,7 @@ pinnen = gpiod.request_lines("/dev/gpiochip0", consumer="gpio", config={
 
 def na_verbinden(client, userdata, flags, reden, properties):
     print("Verbinden met de broker:", reden)
-    client.subscribe("actuator/pi/led")
+    client.subscribe("pi/led")
 
 def bij_bericht(client, userdata, bericht):
     aan = bericht.payload == b"aan"
@@ -22,7 +22,7 @@ def bij_bericht(client, userdata, bericht):
     print("led", "aan" if aan else "uit")
 
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
-client.username_pw_set("sensor", os.environ["GPIO_WACHTWOORD"])
+client.username_pw_set("pi", os.environ["MQTT_PI_WACHTWOORD"])
 client.on_connect = na_verbinden
 client.on_message = bij_bericht
 client.connect("mosquitto", 1883)   # de broker, op zijn servicenaam
