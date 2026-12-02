@@ -6,3 +6,6 @@ topic read sensor/#
 
 user admin
 topic readwrite #
+
+user actuator
+topic readwrite actuator/#
