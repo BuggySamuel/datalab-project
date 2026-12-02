@@ -14,7 +14,7 @@ pinnen = gpiod.request_lines("/dev/gpiochip0", consumer="gpio", config={
 
 def na_verbinden(client, userdata, flags, reden, properties):
     print("Verbinden met de broker:", reden)
-    client.subscribe("pi/led")
+    client.subscribe("actuator/pi/led")
 
 def bij_bericht(client, userdata, bericht):
     aan = bericht.payload == b"aan"

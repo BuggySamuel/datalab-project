@@ -16,7 +16,7 @@ services:
     devices:
       - /dev/gpiochip0
     environment:
-      GPIO_WACHTWOORD: ${GPIO_WACHTWOORD}
+      GPIO_WACHTWOORD: ${MQTT_SENSOR_WACHTWOORD}
     volumes:
       - ./gpio:/gpio:ro
     depends_on:
