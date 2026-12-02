@@ -16,9 +16,36 @@ services:
     devices:
       - /dev/gpiochip0
     environment:
-      GPIO_WACHTWOORD: ${MQTT_SENSOR_WACHTWOORD}
+      MQTT_PI_WACHTWOORD: ${MQTT_PI_WACHTWOORD}
     volumes:
       - ./gpio:/gpio:ro
     depends_on:
       - mosquitto
     restart: unless-stopped
+
+  homeassistant:
+    container_name: homeassistant
+    image: "ghcr.io/home-assistant/home-assistant:stable"
+    volumes:
+      - ./homeassistant/config:/config
+      - /etc/localtime:/etc/localtime:ro
+      - /run/dbus:/run/dbus:ro
+    restart: unless-stopped
+    stop_grace_period: 60s
+    privileged: true
+    network_mode: host
+    environment:
+      TZ: Europe/Brussels
+  
+  esphome:
+    container_name: esphome
+    image: ghcr.io/esphome/esphome
+    volumes:
+      - ./esphom/config:/config
+      - /etc/localtime:/etc/localtime:ro
+    restart: always
+    privileged: true
+    network_mode: host
+    environment:
+      - ESPHOME_USERNAME=admin
+      - ESPHOME_PASSWORD=${ESPHOME_WACHTWOORD}
