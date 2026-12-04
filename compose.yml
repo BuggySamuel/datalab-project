@@ -43,7 +43,11 @@ services:
     ports:
       - 127.0.0.1:1880:1880
     volumes:
-      - ./nodered:/data
+      - nodered_data:/data
+      - ./nodered/flows.json:/data/flows.json
     depends_on:
       - mosquitto
     restart: unless-stopped
+
+volumes:
+  nodered_data:
