@@ -36,16 +36,14 @@ services:
     network_mode: host
     environment:
       TZ: Europe/Brussels
-  
-  esphome:
-    container_name: esphome
-    image: ghcr.io/esphome/esphome
+
+  nodered:
+    image: nodered/node-red:5.0
+    user: 1000:1000
+    ports:
+      - 127.0.0.1:1880:1880
     volumes:
-      - ./esphom/config:/config
-      - /etc/localtime:/etc/localtime:ro
-    restart: always
-    privileged: true
-    network_mode: host
-    environment:
-      - ESPHOME_USERNAME=admin
-      - ESPHOME_PASSWORD=${ESPHOME_WACHTWOORD}
+      - ./nodered:/data
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
