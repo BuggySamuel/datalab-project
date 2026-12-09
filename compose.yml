@@ -47,6 +47,23 @@ services:
     depends_on:
       - mosquitto
     restart: unless-stopped
+  
+  influxdb:
+    image: influxdb:2.9
+    ports:
+      - "127.0.0.1:8086:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: samuel
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUXDB_WACHTWOORD}
+      DOCKER_INFLUXDB_INIT_ORG: thuis
+      DOCKER_INFLUXDB_INIT_BUCKET: energie
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+      - influxdb-config:/etc/influxdb2
+    restart: unless-stopped
 
 volumes:
   nodered_data:
+  influxdb-data:
+  influxdb-config:
