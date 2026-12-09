@@ -80,3 +80,4 @@ volumes:
   nodered_data:
   influxdb-data:
   influxdb-config:
+  grafana-data:
