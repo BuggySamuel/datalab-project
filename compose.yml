@@ -63,6 +63,19 @@ services:
       - influxdb-config:/etc/influxdb2
     restart: unless-stopped
 
+  grafana:
+    image: grafana/grafana:13.3
+    ports:
+      - 3000:3000
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_WACHTWOORD}
+      GRAFANA_TOKEN: ${GRAFANA_TOKEN}
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro
+    restart: unless-stopped
+
 volumes:
   nodered_data:
   influxdb-data:
