@@ -9,3 +9,7 @@ topic readwrite #
 
 user pi
 topic readwrite pi/#
+
+user homeassistant
+topic readwrite baterij/#
+topic write sensor
