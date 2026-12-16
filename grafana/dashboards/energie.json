@@ -385,9 +385,9 @@
                 "name": "panel-3"
               },
               "height": 4,
-              "width": 5,
+              "width": 4,
               "x": 0,
-              "y": 11
+              "y": 7
             }
           }
         ]
@@ -423,7 +423,7 @@
         "1d"
       ],
       "fiscalYearStartMonth": 0,
-      "from": "now-15m",
+      "from": "now-30m",
       "hideTimepicker": false,
       "timezone": "browser",
       "to": "now"
