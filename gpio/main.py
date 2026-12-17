@@ -1,4 +1,7 @@
-import os, I2C_LCD_driver, gpiod, paho.mqtt.client as mqtt # type: ignore
+import os
+import I2C_LCD_driver
+import gpiod # type: ignore
+import paho.mqtt.client as mqtt
 from time import strftime, sleep
 from datetime import timedelta
 from gpiod.line import Bias, Direction, Edge, Value # type: ignore
@@ -21,7 +24,7 @@ def bij_bericht(client, userdata, bericht):
         lcd.lcd_display_string(bericht.payload, 8)
 
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
-client.username_pw_set("pi", os.environ["MQTT_PI_WACHTWOORD"])
+client.username_pw_set("pi", os.environ["MQTT_WACHTWOORD"])
 client.on_connect = na_verbinden
 client.on_message = bij_bericht
 client.connect("mosquitto", 1883)   # de broker, op zijn servicenaam
