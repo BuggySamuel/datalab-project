@@ -11,7 +11,7 @@ services:
     image: python:3.14-slim
     command: >-
       sh -c "pip install -q paho-mqtt==2.1.0 gpiod==2.6.0
-      && python -u /gpio/gpio.py"
+      && "pip install -q smbus2 && python -u /gpio/gpio.py"
     init: true
     devices:
       - /dev/gpiochip0
