@@ -7,7 +7,7 @@ from datetime import timedelta
 from gpiod.line import Bias, Direction, Edge, Value # type: ignore
 
 lcd = I2C_LCD_driver.lcd()
-strategie = "nul_op_meter"
+strategie = "nul op meter"
 niveau = 60
 status = "laden"
 
@@ -23,10 +23,10 @@ pinnen = gpiod.request_lines("/dev/gpiochip0", consumer="gpio", config={
 
 def na_verbinden(client, userdata, flags, reden, properties):
     print("Verbinden met de broker:", reden)
-    client.subscribe("baterij/#")
+    client.subscribe("batterij/#")
 
 def bij_bericht(client, userdata, bericht):
-    if bericht.topic == "baterij/strategie":
+    if bericht.topic == "batterij/strategie":
         strategie = str(bericht.payload).replace("'", "").replace("b", "")
         lcd.lcd_clear()
         print(f"laadstrategie is nu {strategie}")
@@ -47,9 +47,9 @@ while True:
         if status == "laden" and niveau <= 80:
             niveau += 1
             lcd.lcd_display_string(f"{status}, {niveau}%", 1, 0)
-            client.publish("batterij/niveau", niveau)
+            client.publish("batterij/niveau", niveau, 0, True)
         elif status == "ontladen" and niveau >= 20:
             niveau -= 1
             lcd.lcd_display_string(f"{status}, {niveau}%", 1, 0)
-            client.publish("batterij/niveau", niveau)
+            client.publish("batterij/niveau", niveau, 0, True)
         last = time()
