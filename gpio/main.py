@@ -11,7 +11,7 @@ strategie = "nul_op_meter"
 niveau = 60
 status = "laden"
 
-lcd.lcd_display_string(f"{status}, {niveau}", 1, 0)
+lcd.lcd_display_string(f"{status}, {niveau}%", 1, 0)
 lcd.lcd_display_string(strategie, 2, 0)
 
 LED, KNOP = 17, 26 # GPIO-nummers, niet de pinnummers
@@ -30,7 +30,7 @@ def bij_bericht(client, userdata, bericht):
         strategie = str(bericht.payload).replace("'", "").replace("b", "")
         lcd.lcd_clear()
         print(f"laadstrategie is nu {strategie}")
-        lcd.lcd_display_string(f"{status}, {niveau}", 1, 0)
+        lcd.lcd_display_string(f"{status}, {niveau}%", 1, 0)
         lcd.lcd_display_string(str(bericht.payload).replace("'", "").replace("b", ""), 2, 0)
 
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
@@ -48,4 +48,6 @@ while True:
         client.publish("pi/knop", "ingedrukt")
     if status == "laden" and time - last > 5:
         niveau += 1
+        lcd.lcd_display_string(f"{status}, {niveau}%", 1, 0)
+        client.publish("baterij/niveau", niveau)
         last = time
