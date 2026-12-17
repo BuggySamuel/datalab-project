@@ -11,8 +11,7 @@ strategie = "nul_op_meter"
 niveau = 60
 status = "laden"
 
-lcd.lcd_display_string(status, 1, 0)
-lcd.lcd_display_string(f", {niveau}", 1, 8)
+lcd.lcd_display_string(f"{status}, {niveau}", 1, 0)
 lcd.lcd_display_string(strategie, 2, 0)
 
 LED, KNOP = 17, 26 # GPIO-nummers, niet de pinnummers
@@ -28,9 +27,11 @@ def na_verbinden(client, userdata, flags, reden, properties):
 
 def bij_bericht(client, userdata, bericht):
     if bericht.topic == "baterij/strategie":
-        strategie = bericht.payload.replace("'", "").replace("b", "")
+        strategie = str(bericht.payload).replace("'", "").replace("b", "")
+        lcd.lcd_clear()
         print(f"laadstrategie is nu {strategie}")
-        lcd.lcd_display_string(str(bericht.payload).replace("'", "").replace("b", ""), 2, 8)
+        lcd.lcd_display_string(f"{status}, {niveau}", 1, 0)
+        lcd.lcd_display_string(str(bericht.payload).replace("'", "").replace("b", ""), 2, 0)
 
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.username_pw_set("pi", os.environ["MQTT_WACHTWOORD"])
