@@ -3,6 +3,7 @@ topic write sensor/#
 
 user nodered
 topic read sensor/#
+topic write energie/#
 
 user admin
 topic readwrite #
@@ -10,6 +11,7 @@ topic readwrite #
 user pi
 topic readwrite batterij/#
 topic readwrite verwarming/#
+topic read energie/#
 
 user homeassistant
 topic readwrite batterij/#
