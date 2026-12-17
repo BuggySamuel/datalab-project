@@ -44,17 +44,12 @@ last = time()
 
 while True:
     if time() - last >  5:
-        print("test")
-        if status == "laden":
+        if status == "laden" and niveau <= 80:
             niveau += 1
             lcd.lcd_display_string(f"{status}, {niveau}%", 1, 0)
-            client.publish("baterij/niveau", niveau)
-        elif status == "ontladen":
+            client.publish("batterij/niveau", niveau)
+        elif status == "ontladen" and niveau >= 20:
             niveau -= 1
             lcd.lcd_display_string(f"{status}, {niveau}%", 1, 0)
-            client.publish("baterij/niveau", niveau)
+            client.publish("batterij/niveau", niveau)
         last = time()
-    
-    for gebeurtenis in pinnen.read_edge_events():   # wacht op de knop
-        print("knop ingedrukt")
-        client.publish("pi/knop", "ingedrukt")
