@@ -8,7 +8,7 @@ user admin
 topic readwrite #
 
 user pi
-topic readwrite baterij/#
+topic readwrite batterij/#
 topic readwrite verwarming/#
 
 user homeassistant
