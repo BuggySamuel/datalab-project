@@ -12,5 +12,5 @@ topic readwrite baterij/#
 topic readwrite verwarming/#
 
 user homeassistant
-topic readwrite baterij/#
+topic readwrite batterij/#
 topic write sensor/#
