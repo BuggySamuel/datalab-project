@@ -1,2 +1,4 @@
 homeassistant/config/*
+mosquitto/data/*
+gpio/__pycache__/
 .env
