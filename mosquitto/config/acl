@@ -12,4 +12,4 @@ topic readwrite pi/#
 
 user homeassistant
 topic readwrite baterij/#
-topic write sensor
+topic write sensor/#
