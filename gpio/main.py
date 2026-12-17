@@ -23,9 +23,10 @@ pinnen = gpiod.request_lines("/dev/gpiochip0", consumer="gpio", config={
 
 def na_verbinden(client, userdata, flags, reden, properties):
     print("Verbinden met de broker:", reden)
-    client.subscribe("batterij/#")
+    client.subscribe("batterij/#", "energie/#")
 
 def bij_bericht(client, userdata, bericht):
+    print(f"{bericht.topic}, {bericht.payload}")
     if bericht.topic == "batterij/strategie":
         strategie = str(bericht.payload).replace("'", "").replace("b", "")
         lcd.lcd_clear()
