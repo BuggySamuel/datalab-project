@@ -1,11 +1,11 @@
 # De Pi: een led op GPIO17 via MQTT, en een knop op GPIO26
 import os
 from datetime import timedelta
-import gpiod
-from gpiod.line import Bias, Direction, Edge, Value
+import gpiod # type: ignore
+from gpiod.line import Bias, Direction, Edge, Value # type: ignore
 import paho.mqtt.client as mqtt
 
-LED, KNOP = 17, 26                  # GPIO-nummers, niet de pinnummers
+LED, KNOP = 17, 26 # GPIO-nummers, niet de pinnummers
 pinnen = gpiod.request_lines("/dev/gpiochip0", consumer="gpio", config={
     LED: gpiod.LineSettings(direction=Direction.OUTPUT),
     KNOP: gpiod.LineSettings(direction=Direction.INPUT, bias=Bias.PULL_UP,
