@@ -5,11 +5,6 @@ from gpiod.line import Bias, Direction, Edge, Value # type: ignore
 
 lcd = I2C_LCD_driver.lcd()
 
-
-lcd.lcd_display_string("Hour: %s" %strftime("%H:%M:%S"), 1)
-lcd.lcd_display_string("Date: %s" %strftime("%m/%d/%Y"), 2)
-lcd.lcd_display_string("")
-
 LED, KNOP = 17, 26 # GPIO-nummers, niet de pinnummers
 pinnen = gpiod.request_lines("/dev/gpiochip0", consumer="gpio", config={
     LED: gpiod.LineSettings(direction=Direction.OUTPUT),
@@ -31,8 +26,6 @@ client.on_connect = na_verbinden
 client.on_message = bij_bericht
 client.connect("mosquitto", 1883)   # de broker, op zijn servicenaam
 client.loop_start()
-
-
 
 while True:
     for gebeurtenis in pinnen.read_edge_events():   # wacht op de knop
