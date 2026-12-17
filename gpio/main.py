@@ -2,11 +2,18 @@ import os
 import I2C_LCD_driver
 import gpiod # type: ignore
 import paho.mqtt.client as mqtt
-from time import strftime, sleep
+from time import strftime, sleep, time
 from datetime import timedelta
 from gpiod.line import Bias, Direction, Edge, Value # type: ignore
 
 lcd = I2C_LCD_driver.lcd()
+strategie = "nul_op_meter"
+niveau = 60
+status = "laden"
+
+lcd.lcd_display_string(status, 1, 0)
+lcd.lcd_display_string(f", {niveau}", 1, 8)
+lcd.lcd_display_string(strategie, 2, 0)
 
 LED, KNOP = 17, 26 # GPIO-nummers, niet de pinnummers
 pinnen = gpiod.request_lines("/dev/gpiochip0", consumer="gpio", config={
@@ -20,8 +27,10 @@ def na_verbinden(client, userdata, flags, reden, properties):
     client.subscribe("baterij/#")
 
 def bij_bericht(client, userdata, bericht):
-    if bericht.topic == b"baterij/niveau":
-        lcd.lcd_display_string(bericht.payload, 8)
+    if bericht.topic == "baterij/strategie":
+        strategie = bericht.payload.replace("'", "").replace("b", "")
+        print(f"laadstrategie is nu {strategie}")
+        lcd.lcd_display_string(str(bericht.payload).replace("'", "").replace("b", ""), 2, 8)
 
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.username_pw_set("pi", os.environ["MQTT_WACHTWOORD"])
@@ -30,7 +39,12 @@ client.on_message = bij_bericht
 client.connect("mosquitto", 1883)   # de broker, op zijn servicenaam
 client.loop_start()
 
+last = time
+
 while True:
     for gebeurtenis in pinnen.read_edge_events():   # wacht op de knop
         print("knop ingedrukt")
         client.publish("pi/knop", "ingedrukt")
+    if status == "laden" and time - last > 5:
+        niveau += 1
+        last = time
