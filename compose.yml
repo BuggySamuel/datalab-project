@@ -86,7 +86,7 @@ services:
       - /dev/gpiochip0
       - /dev/i2c-1
     environment:
-      GPIO_WACHTWOORD: ${MQTT_PI_WACHTWOORD}
+      MQTT_PI_WACHTWOORD: ${MQTT_PI_WACHTWOORD}
     volumes:
       - ./gpio:/gpio:ro
     depends_on:
