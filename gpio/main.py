@@ -40,14 +40,14 @@ client.on_message = bij_bericht
 client.connect("mosquitto", 1883)   # de broker, op zijn servicenaam
 client.loop_start()
 
-last = time
+last = time()
 
 while True:
     for gebeurtenis in pinnen.read_edge_events():   # wacht op de knop
         print("knop ingedrukt")
         client.publish("pi/knop", "ingedrukt")
-    if status == "laden" and time - last > 5:
+    if status == "laden" and time() - last >  5:
         niveau += 1
         lcd.lcd_display_string(f"{status}, {niveau}%", 1, 0)
         client.publish("baterij/niveau", niveau)
-        last = time
+        last = time()
